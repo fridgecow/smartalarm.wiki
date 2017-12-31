@@ -1,5 +1,5 @@
 ## Events Produced
-- **smartalarm_awake** - when Smart Alarm detects you've woken up (which happens if you're moving a lot when you're asleep)
+- **smartalarm_awake** - when Smart Alarm detects you've woken up (which happens if you're moving a lot after you've been asleep)
 - **smartalarm_asleep** - when Smart Alarm detects you've fallen asleep (which happens if you're stationary for 10 datapoints)
 - **smartalarm_alarm** - when the alarm goes off
 - **smartalarm_tracking** - when Sleep Tracking is enabled
