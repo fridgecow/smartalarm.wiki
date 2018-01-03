@@ -12,16 +12,10 @@ Where A<sub>n</sub> is the activity measurement for that minute (maximum acceler
 
 The factors used, at the time of writing, were taken from [this study on wrist-based actigraphs](https://www.sciencedirect.com/science/article/pii/S1984006314000340) and are:
 
-| Factor         | Value |
-|----------------|-------|
-| P              | 0.001 |
-| W<sub>-4</sub> | 106   |
-| W<sub>-3</sub> | 54    |
-| W<sub>-2</sub> | 58    |
-| W<sub>-1</sub> | 76    |
-| W<sub>0</sub>  | 230   |
-| W<sub>1</sub>  | 74    |
-| W<sub>2</sub>  | 67    |
+| Factor | P | W<sub>-4</sub> | W<sub>-3</sub> | W<sub>-2</sub> |  W<sub>-1</sub> |  W<sub>0</sub> | W<sub>1</sub> | W<sub>2</sub> |
+|--------|---|-|-|-|-|-|-|-|
+| Value | 0.001 | 106 | 54 | 58 | 76 | 230 | 74 | 67 |
+
 
 These values work from visual inspection of my data from my watch. I'd like to make them configurable but this may take time.
 
