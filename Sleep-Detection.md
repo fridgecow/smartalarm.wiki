@@ -1,0 +1,33 @@
+# How is sleep detection handled in app / in email exports?
+
+Once implemented, sleep detection will happen _offline, on the watch_. This is great for privacy! If you decide to export your data over email, a separate analysis will be done on the server - and, if you export to a different service, they may do their own analysis! Like csv data, I do not store the analysis on the server.
+
+# How do you detect sleep state?
+
+Using a well-published wrist actigraphy algorithm:
+
+<pre>D<sub>i</sub> = P(W<sub>-4</sub>*A<sub>i-4</sub> + W<sub>-3</sub>*A<sub>i-3</sub> + ... + W<sub>0</sub>*A<sub>i</sub> + ... + W<sub>2</sub>*A<sub>i+2</sub>)</pre>
+
+Where A<sub>n</sub> is the activity measurement for that minute (maximum accelerometer value in that minute, in the default case for _Smart Alarm_), W<sub>n</sub> is a weight for that activity measurement, P is an overall scale factor, and D is a discriminant. D >= 1 is taken as wakefulness, and D < 1 is sleep.
+
+The factors used, at the time of writing, were taken from [this study on wrist-based actigraphs](https://www.sciencedirect.com/science/article/pii/S1984006314000340) and are:
+
+| Factor         | Value |
+|----------------|-------|
+| P              | 0.001 |
+| W<sub>-4</sub> | 106   |
+| W<sub>-3</sub> | 54    |
+| W<sub>-2</sub> | 58    |
+| W<sub>-1</sub> | 76    |
+| W<sub>0</sub>  | 230   |
+| W<sub>1</sub>  | 74    |
+| W<sub>2</sub>  | 67    |
+
+These values work from visual inspection of my data from my watch. I'd like to make them configurable but this may take time.
+
+# What's next?
+
+Using the Heart Rate monitor, even if simply applying a single threshold value above which HR is classified as wakeful, has worked great on manually tuned values on my data. However, this will take more work to integrate fully. Perhaps, a smart algorithm could train itself over time, adjusting either HR thresholds or accel W factors.
+
+If you have a better source of these weights, or would like to voluntarily submit your data for testing (assuming you have truthful sleep values to compare against), I would love you to get in contact
+
