@@ -8,7 +8,7 @@ Using a well-published wrist actigraphy algorithm:
 
 <pre>D<sub>i</sub> = P(W<sub>-4</sub>*A<sub>i-4</sub> + W<sub>-3</sub>*A<sub>i-3</sub> + ... + W<sub>0</sub>*A<sub>i</sub> + ... + W<sub>2</sub>*A<sub>i+2</sub>)</pre>
 
-Where A<sub>n</sub> is the activity measurement for that minute (maximum accelerometer value in that minute, in the default case for _Smart Alarm_), W<sub>n</sub> is a weight for that activity measurement, P is an overall scale factor, and D is a discriminant. D >= 1 is taken as wakefulness, and D < 1 is sleep.
+Where A<sub>n</sub> is the activity measurement for that minute (maximum accelerometer value in that minute, in the default case for _Smart Alarm_), W<sub>n</sub> is a weight for that activity measurement, P is an overall scale factor, and D<sub>n</sub> is a discriminant value for the nth minute. D<sub>n</sub> >= 1 is taken as wakefulness in that minute, and D<sub>n</sub> < 1 is sleep.
 
 The factors used, at the time of writing, were taken from [this study on wrist-based actigraphs](https://www.sciencedirect.com/science/article/pii/S1984006314000340) and are:
 
@@ -16,6 +16,7 @@ The factors used, at the time of writing, were taken from [this study on wrist-b
 |--------|---|-|-|-|-|-|-|-|
 | Value | 0.001 | 106 | 54 | 58 | 76 | 230 | 74 | 67 |
 
+In addition, at the time of writing, accelerometer values from are 'clipped' to 300, such that any value over 300 is put in to the equation as 300. This helps reduce the skew from overly large values.
 
 These values work from visual inspection of my data from my watch. I'd like to make them configurable but this may take time.
 
