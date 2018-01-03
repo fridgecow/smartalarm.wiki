@@ -16,7 +16,7 @@ The factors used, at the time of writing, were taken from [this study on wrist-b
 |--------|---|-|-|-|-|-|-|-|
 | Value | 0.001 | 106 | 54 | 58 | 76 | 230 | 74 | 67 |
 
-In addition, at the time of writing, accelerometer values from are 'clipped' to 300, such that any value over 300 is put in to the equation as 300. This helps reduce the skew from overly large values.
+In addition, at the time of writing, accelerometer values are 'clipped' to 300, such that any value over 300 is put in to the equation as 300. This helps reduce the skew from overly large values, and is also done in the linked study.
 
 These values work from visual inspection of my data from my watch. I'd like to make them configurable but this may take time.
 
