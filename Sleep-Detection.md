@@ -1,8 +1,8 @@
 # How is sleep detection handled in app / in email exports?
 
-Once implemented, sleep detection will happen _offline, on the watch_. This is great for privacy! If you decide to export your data over email, a separate analysis will be done on the server - and, if you export to a different service, they may do their own analysis! Like csv data, I do not store the analysis on the server.
+Sleep detection happen _offline, on the watch_. This is great for privacy! If you decide to export your data over email, a separate analysis is done on the server - and, if you export to a different service, they may do their own analysis! Like csv data, I do not store the analysis on the server.
 
-# How do you detect sleep state?
+# How do you differentiate deep sleep from light sleep / being awake?
 
 Using a well-published wrist actigraphy algorithm:
 
@@ -19,6 +19,16 @@ The factors used, at the time of writing, were taken from [this study on wrist-b
 In addition, at the time of writing, accelerometer values are 'clipped' to 300, such that any value over 300 is put in to the equation as 300. This helps reduce the skew from overly large values, and is also done in the linked study.
 
 These values work from visual inspection of my data from my watch. I'd like to make them configurable but this may take time.
+
+# How do you differentiate light sleep from REM?
+
+Currently, this is only done in email analysis. This is an algorithm I developed myself, based on the [well-published idea that heart-rate _variability_ (NB: not heart rate) is a strong differentiating factor](http://www.mdpi.com/2079-9268/7/4/28/pdf). Since, at the time of writing, the only data available is heart rate in bpm, I apply this process:
+
+- Filter heart-rate data through a low-pass filter, smoothing out any rapid changes. This provides a baseline for comparison in the next steps
+- compute the difference between the filtered heart rate and the original heart rate for each datapoint
+- within each wakeful period (detected from the previous section), classify as REM if the _maximum difference in that period is greater than a threshold value_. At the time of writing, this value is 18bpm (tuned from my own data).
+
+This is not perfect, but seems to provide acceptable results.
 
 # What's next?
 
