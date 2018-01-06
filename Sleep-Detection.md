@@ -35,5 +35,6 @@ This is not perfect, but seems to provide acceptable results.
 Using the Heart Rate monitor, even if simply applying a single threshold value above which HR is classified as wakeful, has worked great on manually tuned values on my data. However, this will take more work to integrate fully. Perhaps, a smart algorithm could train itself over time, adjusting either HR thresholds or accel W factors.
 
 In addition, an option to only enable heart rate tracking at critical points, and to a heart-rate variability check at those points, could improve tracking _and_ battery performance.
+
 If you have a better source of these weights, or would like to voluntarily submit your data for testing (assuming you have truthful sleep values to compare against), I would love you to get in contact
 
