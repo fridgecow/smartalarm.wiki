@@ -30,6 +30,18 @@ Currently, this is only done in email analysis. This is an algorithm I developed
 
 This is not perfect, but seems to provide acceptable results.
 
+# What do the statistics in summaries mean?
+Some of the labels given to information in the summaries are not the most informative (yet!). Here is a description of what they're saying:
+
+- Tracking Started: The minute in which tracking was started, either automatically or manually.
+- First Detected Sleep Time: The first time that the above algorithm detected deep sleep. If tracking was started after you were asleep, this should be the same time as "Tracking Started"
+- Sleep Efficiency (Tracking Start->End): The % time _not_ spent in light sleep / wake, from the moment tracking started until tracking finished
+- Sleep Efficiency (First Sleep->Last Wake): As above, but taken between first sleep time and last wake time
+- Time in REM sleep: The % time spent in REM sleep, from tracking start to finish.
+- Time in light sleep: The % time spent in light sleep, from tracking start to finish. Time in light sleep + Sleep Efficiency (tracking start->end) = 100%.
+- Last Detected Wake Time: The last time the above algorithm above detected a wake period.
+- Tracking Ended: The minute in which tracking ended. If you used the smart alarm, this will also be approximately the time the alarm went off.
+
 # What's next?
 
 Using the Heart Rate monitor, even if simply applying a single threshold value above which HR is classified as wakeful, has worked great on manually tuned values on my data. However, this will take more work to integrate fully. Perhaps, a smart algorithm could train itself over time, adjusting either HR thresholds or accel W factors.
