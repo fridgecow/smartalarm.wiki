@@ -18,7 +18,7 @@ Toggles whether exports are done whenever the tracker is stopped
 ## IFTTT maker key
 The key with which webhooks will be sent. [More details here](ifttt)
 ## Server URL [version 1.8.1]
-This lets you set which server exports are sent to. This is `https://smartalarm.fridgecow.com` by default. To set up your own server, see [smartalarm-server](https://github.com/fridgecow/smartalarm-server).
+This lets you set which server exports are sent to. This is `https://smartalarm.fridgecow.com` by default. To set up your own server, see [smartalarm-server](https://github.com/fridgecow/smartalarm-server). Since the keyboard on Wear OS does not have a ":" character, ";" are treated as ":" in the URL. You could also [edit the URL via ADB](https://stackoverflow.com/questions/1243079/how-to-examine-sharedpreferences-from-adb-shell)
 
 # Tracking
 All settings related to actual tracking functionality and configuration are here.
