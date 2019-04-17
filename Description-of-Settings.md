@@ -17,6 +17,8 @@ The email address exports go to. You will be sent a confirmation email when you 
 Toggles whether exports are done whenever the tracker is stopped
 ## IFTTT maker key
 The key with which webhooks will be sent. [More details here](ifttt)
+## Server URL [version 1.8.1]
+This lets you set which server exports are sent to. This is `https://smartalarm.fridgecow.com` by default. To set up your own server, see [smartalarm-server](https://github.com/fridgecow/smartalarm-server).
 
 # Tracking
 All settings related to actual tracking functionality and configuration are here.
